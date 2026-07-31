@@ -1,0 +1,15 @@
+{
+  "name": "hookreplay-cli",
+  "version": "0.1.0",
+  "description": "Replay signed webhook payloads from JSONL to a local endpoint.",
+  "type": "module",
+  "bin": {
+    "hookreplay": "./src/cli.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/replay.ts && node --experimental-strip-types --check src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/replay.test.ts"
+  },
+  "author": "Nora Foster",
+  "license": "MIT"
+}
