@@ -42,6 +42,10 @@ test("parseEventLine rejects arrays", () => {
   assert.throws(() => parseEventLine("[]", 3), /line 3: event must be a JSON object/);
 });
 
+test("parseEventLine rejects empty lines with a line number", () => {
+  assert.throws(() => parseEventLine("   ", 5), /line 5: empty event/);
+});
+
 test("prepareDelivery trims line endings and adds signature headers", () => {
   const delivery = prepareDelivery(`${EVENT_LINE}\r\n`, SECRET, 1_700_000_000_000, 2);
   assert.equal(delivery.body, EVENT_LINE);
